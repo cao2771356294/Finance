@@ -131,6 +131,8 @@
       "modal.sizeAria": "预览尺寸",
       "modal.sizeFull": "原大",
       "modal.download": "下载 {ext} 原图",
+      "modal.exportPng": "导出 PNG",
+      "modal.pngSizeAria": "PNG 导出分辨率",
       "modal.githubSource": "GitHub 源文件",
       "modal.openFile": "打开原文件",
       "modal.recommended": "推荐",
@@ -165,6 +167,8 @@
       "toast.cdnSwitched": "已切换为 {label}",
       "toast.downloading": "正在下载 {filename}...",
       "toast.downloaded": "已下载 {filename}",
+      "toast.exportingPng": "正在渲染 {size}px PNG...",
+      "toast.exportPngFailed": "PNG 导出失败，请先下载 SVG 原图",
       "toast.openedInNewTab": "已在新标签页打开原图（可右键另存为）",
       "toast.exported": "已导出 {filename}",
       "toast.syncSuccess": "同步成功！当前共 {count} 个独立图标",
@@ -281,6 +285,8 @@
       "modal.sizeAria": "Preview size",
       "modal.sizeFull": "Full",
       "modal.download": "Download {ext}",
+      "modal.exportPng": "Export PNG",
+      "modal.pngSizeAria": "PNG export resolution",
       "modal.githubSource": "GitHub Source",
       "modal.openFile": "Open File",
       "modal.recommended": "Recommended",
@@ -315,6 +321,8 @@
       "toast.cdnSwitched": "Switched to {label}",
       "toast.downloading": "Downloading {filename}...",
       "toast.downloaded": "Downloaded {filename}",
+      "toast.exportingPng": "Rendering {size}px PNG...",
+      "toast.exportPngFailed": "PNG export failed. Please download the SVG instead.",
       "toast.openedInNewTab": "Opened in new tab (right-click to save)",
       "toast.exported": "Exported {filename}",
       "toast.syncSuccess": "Synced! {count} unique icons available",
@@ -544,6 +552,7 @@
     modalVariantIdx: 0,
     modalBg: "dark",
     modalSize: 160,
+    modalPngSize: 512,
     exportFormat: "urls"
   };
 
@@ -605,6 +614,9 @@
     modalSizeGroup: $("modalSizeGroup"),
     modalDownloadBtn: $("modalDownloadBtn"),
     modalDownloadLabel: $("modalDownloadLabel"),
+    modalPngExportRow: $("modalPngExportRow"),
+    modalPngSizeGroup: $("modalPngSizeGroup"),
+    modalExportPngBtn: $("modalExportPngBtn"),
     modalGithubLink: $("modalGithubLink"),
     codeRawLabel: $("codeRawLabel"),
     codeJsdelivrLabel: $("codeJsdelivrLabel"),
@@ -1150,6 +1162,7 @@
     els.modalCloseBtn.setAttribute("aria-label", t("modal.closeAria"));
     els.modalBgGroup.setAttribute("aria-label", t("modal.bgAria"));
     els.modalSizeGroup.setAttribute("aria-label", t("modal.sizeAria"));
+    if (els.modalPngSizeGroup) els.modalPngSizeGroup.setAttribute("aria-label", t("modal.pngSizeAria"));
     els.exportCloseBtn.setAttribute("aria-label", t("modal.closeAria"));
 
     if (state.allIcons.length > 0) {
@@ -1635,6 +1648,9 @@
     if (els.modalDownloadLabel) {
       els.modalDownloadLabel.textContent = t("modal.download", { ext: v.ext });
     }
+    if (els.modalPngExportRow) {
+      els.modalPngExportRow.classList.toggle("hidden", v.ext !== "SVG");
+    }
     els.codeRaw.textContent = rawUrl;
     els.codeJsdelivr.textContent = jsdUrl;
     els.codeHtml.textContent = `<img src="${copyUrl}" alt="${icon.displaySymbol}" width="64" height="64" loading="lazy" />`;
@@ -1693,6 +1709,142 @@
     els.modalSizeGroup.querySelectorAll(".seg-btn").forEach((b) => {
       b.classList.toggle("active", Number(b.dataset.size) === state.modalSize);
     });
+  }
+
+  async function fetchTextWithFallback(primaryUrl, fallbackUrl) {
+    const urls = fallbackUrl && fallbackUrl !== primaryUrl ? [primaryUrl, fallbackUrl] : [primaryUrl];
+    let lastErr = null;
+    for (const u of urls) {
+      try {
+        const resp = await fetch(u, { mode: "cors" });
+        if (resp.ok) return await resp.text();
+        lastErr = new Error(`HTTP ${resp.status}`);
+      } catch (err) {
+        lastErr = err;
+      }
+    }
+    throw lastErr || new Error("Fetch failed");
+  }
+
+  function prepareNormalizedSvg(svgText, targetSize) {
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(svgText, "image/svg+xml");
+    const svgEl = doc.documentElement;
+    if (!svgEl || svgEl.nodeName.toLowerCase() !== "svg") {
+      return { svgStr: svgText, drawW: targetSize, drawH: targetSize };
+    }
+
+    if (!svgEl.getAttribute("xmlns")) {
+      svgEl.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    }
+
+    let vbW = 0;
+    let vbH = 0;
+    const vb = svgEl.getAttribute("viewBox");
+    if (vb) {
+      const nums = vb
+        .trim()
+        .split(/[\s,]+/)
+        .map(Number);
+      if (nums.length === 4 && nums[2] > 0 && nums[3] > 0) {
+        vbW = nums[2];
+        vbH = nums[3];
+      }
+    }
+
+    const parseLen = (val) => {
+      if (!val || /%$/.test(val.trim())) return 0;
+      const n = parseFloat(val);
+      return Number.isFinite(n) && n > 0 ? n : 0;
+    };
+    const attrW = parseLen(svgEl.getAttribute("width"));
+    const attrH = parseLen(svgEl.getAttribute("height"));
+
+    const srcW = vbW || attrW || targetSize;
+    const srcH = vbH || attrH || targetSize;
+
+    if (!vb && attrW > 0 && attrH > 0) {
+      svgEl.setAttribute("viewBox", `0 0 ${attrW} ${attrH}`);
+    }
+
+    const scale = targetSize / Math.max(srcW, srcH);
+    const drawW = Math.max(1, Math.round(srcW * scale));
+    const drawH = Math.max(1, Math.round(srcH * scale));
+
+    svgEl.setAttribute("width", String(drawW));
+    svgEl.setAttribute("height", String(drawH));
+
+    const serializer = new XMLSerializer();
+    return { svgStr: serializer.serializeToString(svgEl), drawW, drawH };
+  }
+
+  function loadImageFromUrl(src) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.decoding = "async";
+      img.onload = () => resolve(img);
+      img.onerror = () => reject(new Error("Image load failed"));
+      img.src = src;
+    });
+  }
+
+  async function exportCurrentSvgAsPng() {
+    if (state.modalIndex < 0) return;
+    const icon = state.filteredIcons[state.modalIndex];
+    const v = icon.variants[state.modalVariantIdx] || icon.variants[0];
+    if (v.ext !== "SVG") return;
+
+    const size = Number(state.modalPngSize) || 512;
+    const baseName = stripExtension(v.source === "global" ? `${v.market}_${v.file}` : v.file);
+    const outFilename = `${baseName}_${size}px.png`;
+
+    if (els.modalExportPngBtn) els.modalExportPngBtn.disabled = true;
+    showToast(t("toast.exportingPng", { size }));
+
+    let svgBlobUrl = "";
+    try {
+      const svgText = await fetchTextWithFallback(getVariantActiveUrl(v), getVariantFallbackUrl(v));
+      const { svgStr, drawW, drawH } = prepareNormalizedSvg(svgText, size);
+      const svgBlob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+      svgBlobUrl = URL.createObjectURL(svgBlob);
+
+      const img = await loadImageFromUrl(svgBlobUrl);
+      const canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, size, size);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+
+      const w = drawW || img.naturalWidth || size;
+      const h = drawH || img.naturalHeight || size;
+      const offsetX = Math.round((size - w) / 2);
+      const offsetY = Math.round((size - h) / 2);
+      ctx.drawImage(img, offsetX, offsetY, w, h);
+
+      const pngBlob = await new Promise((resolve, reject) => {
+        canvas.toBlob((blob) => {
+          if (blob) resolve(blob);
+          else reject(new Error("Canvas toBlob failed"));
+        }, "image/png");
+      });
+
+      const pngUrl = URL.createObjectURL(pngBlob);
+      const a = document.createElement("a");
+      a.href = pngUrl;
+      a.download = outFilename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(pngUrl), 2000);
+      showToast(t("toast.downloaded", { filename: outFilename }));
+    } catch {
+      showToast(t("toast.exportPngFailed"), true);
+    } finally {
+      if (svgBlobUrl) URL.revokeObjectURL(svgBlobUrl);
+      if (els.modalExportPngBtn) els.modalExportPngBtn.disabled = false;
+    }
   }
 
   async function downloadCurrentIcon() {
@@ -2117,6 +2269,21 @@
     });
 
     els.modalDownloadBtn.addEventListener("click", downloadCurrentIcon);
+
+    if (els.modalPngSizeGroup) {
+      els.modalPngSizeGroup.addEventListener("click", (e) => {
+        const btn = e.target.closest(".seg-btn");
+        if (!btn) return;
+        state.modalPngSize = Number(btn.dataset.pngSize) || 512;
+        els.modalPngSizeGroup.querySelectorAll(".seg-btn").forEach((b) => {
+          b.classList.toggle("active", Number(b.dataset.pngSize) === state.modalPngSize);
+        });
+      });
+    }
+
+    if (els.modalExportPngBtn) {
+      els.modalExportPngBtn.addEventListener("click", exportCurrentSvgAsPng);
+    }
 
     document.querySelectorAll(".btn-copy-inline").forEach((btn) => {
       btn.addEventListener("click", () => {
