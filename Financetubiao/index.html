@@ -32,12 +32,17 @@
       </a>
 
       <div class="topbar-actions">
+        <div class="segmented lang-switch" id="langSwitch" role="group" aria-label="语言切换 / Language">
+          <button type="button" class="seg-btn active" data-lang="zh" title="切换为简体中文">中文</button>
+          <button type="button" class="seg-btn" data-lang="en" title="Switch to English">EN</button>
+        </div>
+
         <button type="button" class="btn btn-ghost btn-sm" id="syncBtn" title="从上游仓库实时同步最新图标目录">
           <svg class="icon-svg sync-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M21 12a9 9 0 1 1-2.64-6.36" />
             <polyline points="21 3 21 9 15 9" />
           </svg>
-          <span class="hide-xs">同步最新</span>
+          <span class="hide-xs" data-i18n="nav.sync">同步最新</span>
         </button>
 
         <button type="button" class="btn btn-ghost btn-sm" id="themeToggle" title="切换暗色 / 亮色主题" aria-label="切换主题">
@@ -61,7 +66,7 @@
           <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.08 11.08 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
           </svg>
-          <span class="hide-xs">数据源仓库</span>
+          <span class="hide-xs" data-i18n="nav.sources">数据源仓库</span>
         </a>
       </div>
     </div>
@@ -75,34 +80,34 @@
           <span class="pulse-dot"></span>
           <span id="repoStatusText">内置全量去重索引 · 加载中...</span>
         </div>
-        <h1 class="hero-title">美股 · 港A · 加密货币 · 交易所 · 外汇 图标检索站</h1>
-        <p class="hero-desc">
+        <h1 class="hero-title" data-i18n="hero.title">美股 · 港A · 加密货币 · 交易所 · 外汇 图标检索站</h1>
+        <p class="hero-desc" data-i18n="hero.desc">
           专为深色交易界面与金融应用打造。支持代码及简繁中英文名称秒搜、画布底色预览、一键复制直链 / CDN / HTML / Markdown 代码与 PNG / SVG 原图下载。
         </p>
       </div>
 
       <div class="stats-strip" id="statsStrip">
         <div class="stat-pill">
-          <span class="stat-label">独立图标总数</span>
+          <span class="stat-label" data-i18n="stats.total">独立图标总数</span>
           <span class="stat-value mono" id="statTotal">—</span>
         </div>
         <div class="stat-pill">
-          <span class="stat-label">美股 / 港A / 全球</span>
+          <span class="stat-label" data-i18n="stats.stocks">美股 / 港A / 全球</span>
           <span class="stat-value mono" id="statStocks">—</span>
         </div>
         <div class="stat-pill">
-          <span class="stat-label">加密货币</span>
+          <span class="stat-label" data-i18n="stats.crypto">加密货币</span>
           <span class="stat-value mono" id="statCrypto">—</span>
         </div>
         <div class="stat-pill">
-          <span class="stat-label">交易所 / 外汇</span>
+          <span class="stat-label" data-i18n="stats.other">交易所 / 外汇</span>
           <span class="stat-value mono" id="statOther">—</span>
         </div>
       </div>
     </section>
 
     <!-- Sticky Search & Controls Dock -->
-    <section class="control-dock" aria-label="搜索与筛选工具栏">
+    <section class="control-dock" id="controlDock" aria-label="搜索与筛选工具栏">
       <div class="search-row">
         <div class="search-box">
           <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -126,80 +131,80 @@
           <kbd class="search-kbd" aria-hidden="true">/</kbd>
         </div>
 
-        <div class="quick-chips" aria-label="热门快捷搜索">
-          <span class="chips-label">热门:</span>
-          <button type="button" class="chip" data-query="BTC">BTC</button>
-          <button type="button" class="chip" data-query="ETH">ETH</button>
-          <button type="button" class="chip" data-query="NVDA">NVDA</button>
-          <button type="button" class="chip" data-query="小米">小米</button>
-          <button type="button" class="chip" data-query="腾讯">腾讯</button>
-          <button type="button" class="chip" data-query="茅台">茅台</button>
-          <button type="button" class="chip" data-query="XAU">黄金</button>
-          <button type="button" class="chip" data-query="binance">币安</button>
+        <div class="quick-chips" id="quickChips" aria-label="热门快捷搜索">
+          <span class="chips-label" data-i18n="chips.label">热门:</span>
+          <button type="button" class="chip" data-query-zh="BTC" data-query-en="BTC" data-label-zh="BTC" data-label-en="BTC" data-query="BTC">BTC</button>
+          <button type="button" class="chip" data-query-zh="ETH" data-query-en="ETH" data-label-zh="ETH" data-label-en="ETH" data-query="ETH">ETH</button>
+          <button type="button" class="chip" data-query-zh="NVDA" data-query-en="NVDA" data-label-zh="NVDA" data-label-en="NVDA" data-query="NVDA">NVDA</button>
+          <button type="button" class="chip" data-query-zh="小米" data-query-en="Xiaomi" data-label-zh="小米" data-label-en="Xiaomi" data-query="小米">小米</button>
+          <button type="button" class="chip" data-query-zh="腾讯" data-query-en="Tencent" data-label-zh="腾讯" data-label-en="Tencent" data-query="腾讯">腾讯</button>
+          <button type="button" class="chip" data-query-zh="茅台" data-query-en="Moutai" data-label-zh="茅台" data-label-en="Moutai" data-query="茅台">茅台</button>
+          <button type="button" class="chip" data-query-zh="XAU" data-query-en="XAU" data-label-zh="黄金" data-label-en="Gold" data-query="XAU">黄金</button>
+          <button type="button" class="chip" data-query-zh="binance" data-query-en="binance" data-label-zh="币安" data-label-en="Binance" data-query="binance">币安</button>
         </div>
       </div>
 
       <div class="tabs-and-tools">
         <!-- Compact Single-Row Category Tabs -->
-        <div class="category-tabs" role="tablist" aria-label="图标分类">
+        <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="图标分类">
           <button type="button" class="tab active" role="tab" data-category="all" aria-selected="true">
-            全部 <span class="tab-count mono" data-count="all">0</span>
+            <span data-i18n="tabs.all">全部</span> <span class="tab-count mono" data-count="all">0</span>
           </button>
           <button type="button" class="tab" role="tab" data-category="us" aria-selected="false">
-            美股 <span class="tab-count mono" data-count="us">0</span>
+            <span data-i18n="tabs.us">美股</span> <span class="tab-count mono" data-count="us">0</span>
           </button>
           <button type="button" class="tab" role="tab" data-category="hongkong" aria-selected="false">
-            港股 <span class="tab-count mono" data-count="hongkong">0</span>
+            <span data-i18n="tabs.hongkong">港股</span> <span class="tab-count mono" data-count="hongkong">0</span>
           </button>
           <button type="button" class="tab" role="tab" data-category="china" aria-selected="false">
-            A股 <span class="tab-count mono" data-count="china">0</span>
+            <span data-i18n="tabs.china">A股</span> <span class="tab-count mono" data-count="china">0</span>
           </button>
           <button type="button" class="tab" role="tab" data-category="world" aria-selected="false">
-            全球 <span class="tab-count mono" data-count="world">0</span>
+            <span data-i18n="tabs.world">全球</span> <span class="tab-count mono" data-count="world">0</span>
           </button>
           <button type="button" class="tab" role="tab" data-category="crypto" aria-selected="false">
-            加密 <span class="tab-count mono" data-count="crypto">0</span>
+            <span data-i18n="tabs.crypto">加密</span> <span class="tab-count mono" data-count="crypto">0</span>
           </button>
           <button type="button" class="tab" role="tab" data-category="exchange" aria-selected="false">
-            交易所 <span class="tab-count mono" data-count="exchange">0</span>
+            <span data-i18n="tabs.exchange">交易所</span> <span class="tab-count mono" data-count="exchange">0</span>
           </button>
           <button type="button" class="tab" role="tab" data-category="forex" aria-selected="false">
-            外汇 <span class="tab-count mono" data-count="forex">0</span>
+            <span data-i18n="tabs.forex">外汇</span> <span class="tab-count mono" data-count="forex">0</span>
           </button>
           <button type="button" class="tab tab-fav" role="tab" data-category="favorites" aria-selected="false">
             <svg class="star-mini" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            收藏 <span class="tab-count mono" data-count="favorites">0</span>
+            <span data-i18n="tabs.favorites">收藏</span> <span class="tab-count mono" data-count="favorites">0</span>
           </button>
         </div>
 
         <!-- Toolbar Controls -->
         <div class="toolbar-controls">
-          <div class="control-group" title="排序方式">
+          <div class="control-group" id="sortControlGroup" title="排序方式">
             <select id="sortSelect" class="select-sm" aria-label="排序方式">
-              <option value="popular">推荐优先</option>
-              <option value="az">名称 A → Z</option>
-              <option value="za">名称 Z → A</option>
+              <option value="popular" data-i18n="sort.popular">推荐优先</option>
+              <option value="az" data-i18n="sort.az">名称 A → Z</option>
+              <option value="za" data-i18n="sort.za">名称 Z → A</option>
             </select>
           </div>
 
-          <div class="control-group" title="图片加载与复制的链接源">
+          <div class="control-group" id="cdnControlGroup" title="图片加载与复制的链接源">
             <select id="cdnSelect" class="select-sm" aria-label="CDN 源">
-              <option value="auto">智能最佳直链</option>
-              <option value="raw">GitHub Raw 直链</option>
-              <option value="jsdelivr">jsDelivr CDN</option>
+              <option value="auto" data-i18n="cdn.auto">智能最佳直链</option>
+              <option value="raw" data-i18n="cdn.raw">GitHub Raw 直链</option>
+              <option value="jsdelivr" data-i18n="cdn.jsdelivr">jsDelivr CDN</option>
             </select>
           </div>
 
           <div class="segmented" id="bgModeGroup" role="group" aria-label="图标底色">
-            <button type="button" class="seg-btn active" data-bg="dark" title="深色预览底">深色</button>
-            <button type="button" class="seg-btn" data-bg="checker" title="透明棋盘格">透明格</button>
-            <button type="button" class="seg-btn" data-bg="light" title="浅色预览底">浅色</button>
+            <button type="button" class="seg-btn active" data-bg="dark" data-i18n="bg.dark" title="深色预览底">深色</button>
+            <button type="button" class="seg-btn" data-bg="checker" data-i18n="bg.checker" title="透明棋盘格">透明格</button>
+            <button type="button" class="seg-btn" data-bg="light" data-i18n="bg.light" title="浅色预览底">浅色</button>
           </div>
 
           <div class="segmented hide-sm" id="densityGroup" role="group" aria-label="卡片密度">
-            <button type="button" class="seg-btn" data-density="compact" title="紧凑网格">小</button>
-            <button type="button" class="seg-btn active" data-density="comfortable" title="标准网格">中</button>
-            <button type="button" class="seg-btn" data-density="large" title="大图标网格">大</button>
+            <button type="button" class="seg-btn" data-density="compact" data-i18n="density.compact" title="紧凑网格">小</button>
+            <button type="button" class="seg-btn active" data-density="comfortable" data-i18n="density.comfortable" title="标准网格">中</button>
+            <button type="button" class="seg-btn" data-density="large" data-i18n="density.large" title="大图标网格">大</button>
           </div>
         </div>
       </div>
@@ -225,10 +230,10 @@
             <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
           </svg>
-          导出收藏链接
+          <span data-i18n="results.exportFav">导出收藏链接</span>
         </button>
-        <button type="button" class="btn btn-sm btn-ghost hidden" id="clearFavBtn">清空收藏</button>
-        <button type="button" class="btn btn-sm btn-ghost hidden" id="resetFiltersBtn">重置筛选</button>
+        <button type="button" class="btn btn-sm btn-ghost hidden" id="clearFavBtn" data-i18n="results.clearFav">清空收藏</button>
+        <button type="button" class="btn btn-sm btn-ghost hidden" id="resetFiltersBtn" data-i18n="results.resetFilters">重置筛选</button>
       </div>
     </div>
 
@@ -246,13 +251,13 @@
       </div>
       <h3 id="emptyTitle">没有找到匹配的图标</h3>
       <p id="emptyDesc">试试切换分类、清空首字母筛选，或输入标准代码（如 BTC、AAPL、1810、0700、600519）。</p>
-      <button type="button" class="btn btn-outline" id="emptyResetBtn">重置全部筛选条件</button>
+      <button type="button" class="btn btn-outline" id="emptyResetBtn" data-i18n="empty.resetAll">重置全部筛选条件</button>
     </div>
 
     <!-- Infinite Scroll Sentinel & Load More -->
     <div class="load-more-wrap" id="loadMoreWrap">
       <div id="scrollSentinel" aria-hidden="true"></div>
-      <button type="button" class="btn btn-outline hidden" id="loadMoreBtn">加载更多图标</button>
+      <button type="button" class="btn btn-outline hidden" id="loadMoreBtn" data-i18n="grid.loadMore">加载更多图标</button>
     </div>
   </main>
 
@@ -260,7 +265,7 @@
   <footer class="footer">
     <div class="container footer-inner">
       <div class="footer-left">
-        <span>图标资源来自开源项目</span>
+        <span data-i18n="footer.sourcedFrom">图标资源来自开源项目</span>
         <a href="https://github.com/nvstly/icons" target="_blank" rel="noopener noreferrer">nvstly/icons</a>
         <span class="sep">&amp;</span>
         <a href="https://github.com/wenjinliuu/global-stock-logos" target="_blank" rel="noopener noreferrer">global-stock-logos</a>
@@ -268,7 +273,7 @@
         <span id="footerIndexTime" class="mono">索引版本: —</span>
       </div>
       <div class="footer-right">
-        <span>提示：按 <kbd>/</kbd> 快速搜索 · 弹窗内按 <kbd>←</kbd> <kbd>→</kbd> 切换图标</span>
+        <span id="footerShortcuts">提示：按 <kbd>/</kbd> 快速搜索 · 弹窗内按 <kbd>←</kbd> <kbd>→</kbd> 切换图标</span>
       </div>
     </div>
   </footer>
@@ -284,8 +289,8 @@
         </div>
         <div class="modal-header-actions">
           <div class="segmented hidden" id="modalVariantGroup" aria-label="切换图标版本">
-            <button type="button" class="seg-btn active" data-variant="0">透明 PNG</button>
-            <button type="button" class="seg-btn" data-variant="1">矢量 SVG</button>
+            <button type="button" class="seg-btn active" data-variant="0" data-i18n="modal.variantPng">透明 PNG</button>
+            <button type="button" class="seg-btn" data-variant="1" data-i18n="modal.variantSvg">矢量 SVG</button>
           </div>
           <button type="button" class="icon-btn" id="modalPrevBtn" title="上一个 (←)" aria-label="上一个图标">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
@@ -312,15 +317,15 @@
 
           <div class="preview-controls">
             <div class="segmented" id="modalBgGroup" aria-label="弹窗预览底色">
-              <button type="button" class="seg-btn active" data-bg="dark">深色底</button>
-              <button type="button" class="seg-btn" data-bg="checker">透明棋盘</button>
-              <button type="button" class="seg-btn" data-bg="light">浅色底</button>
+              <button type="button" class="seg-btn active" data-bg="dark" data-i18n="modal.bgDark">深色底</button>
+              <button type="button" class="seg-btn" data-bg="checker" data-i18n="modal.bgChecker">透明棋盘</button>
+              <button type="button" class="seg-btn" data-bg="light" data-i18n="modal.bgLight">浅色底</button>
             </div>
             <div class="segmented" id="modalSizeGroup" aria-label="预览尺寸">
               <button type="button" class="seg-btn" data-size="48">48px</button>
               <button type="button" class="seg-btn" data-size="96">96px</button>
               <button type="button" class="seg-btn active" data-size="160">160px</button>
-              <button type="button" class="seg-btn" data-size="220">原大</button>
+              <button type="button" class="seg-btn" data-size="220" data-i18n="modal.sizeFull">原大</button>
             </div>
           </div>
 
@@ -331,7 +336,7 @@
                 <polyline points="7 10 12 15 17 10" />
                 <line x1="12" y1="15" x2="12" y2="3" />
               </svg>
-              下载原图
+              <span id="modalDownloadLabel">下载原图</span>
             </button>
             <a class="btn btn-outline" id="modalGithubLink" href="#" target="_blank" rel="noopener noreferrer">
               GitHub 源文件
@@ -344,7 +349,7 @@
           <div class="code-field">
             <div class="code-field-head">
               <span class="code-label" id="codeRawLabel">GitHub Raw 直链 <span class="tag-rec">推荐</span></span>
-              <button type="button" class="btn-copy-inline" data-copy-target="codeRaw">复制</button>
+              <button type="button" class="btn-copy-inline" data-copy-target="codeRaw" data-i18n="modal.copy">复制</button>
             </div>
             <pre class="code-box mono" id="codeRaw"></pre>
           </div>
@@ -352,31 +357,31 @@
           <div class="code-field">
             <div class="code-field-head">
               <span class="code-label" id="codeJsdelivrLabel">jsDelivr CDN 链接</span>
-              <button type="button" class="btn-copy-inline" data-copy-target="codeJsdelivr">复制</button>
+              <button type="button" class="btn-copy-inline" data-copy-target="codeJsdelivr" data-i18n="modal.copy">复制</button>
             </div>
             <pre class="code-box mono" id="codeJsdelivr"></pre>
           </div>
 
           <div class="code-field">
             <div class="code-field-head">
-              <span class="code-label">HTML &lt;img&gt; 标签</span>
-              <button type="button" class="btn-copy-inline" data-copy-target="codeHtml">复制</button>
+              <span class="code-label" data-i18n="modal.htmlLabel">HTML &lt;img&gt; 标签</span>
+              <button type="button" class="btn-copy-inline" data-copy-target="codeHtml" data-i18n="modal.copy">复制</button>
             </div>
             <pre class="code-box mono" id="codeHtml"></pre>
           </div>
 
           <div class="code-field">
             <div class="code-field-head">
-              <span class="code-label">Markdown</span>
-              <button type="button" class="btn-copy-inline" data-copy-target="codeMd">复制</button>
+              <span class="code-label" data-i18n="modal.mdLabel">Markdown</span>
+              <button type="button" class="btn-copy-inline" data-copy-target="codeMd" data-i18n="modal.copy">复制</button>
             </div>
             <pre class="code-box mono" id="codeMd"></pre>
           </div>
 
           <div class="code-field">
             <div class="code-field-head">
-              <span class="code-label">CSS background-image</span>
-              <button type="button" class="btn-copy-inline" data-copy-target="codeCss">复制</button>
+              <span class="code-label" data-i18n="modal.cssLabel">CSS background-image</span>
+              <button type="button" class="btn-copy-inline" data-copy-target="codeCss" data-i18n="modal.copy">复制</button>
             </div>
             <pre class="code-box mono" id="codeCss"></pre>
           </div>
@@ -392,7 +397,7 @@
     <div class="modal-panel modal-panel-sm">
       <div class="modal-header">
         <div class="modal-title-group">
-          <h2 class="modal-title" id="exportModalTitle">导出已收藏图标</h2>
+          <h2 class="modal-title" id="exportModalTitle" data-i18n="export.title">导出已收藏图标</h2>
         </div>
         <button type="button" class="icon-btn" id="exportCloseBtn" aria-label="关闭窗口">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -400,14 +405,14 @@
       </div>
       <div class="export-body">
         <div class="segmented" id="exportFormatGroup">
-          <button type="button" class="seg-btn active" data-fmt="urls">纯链接列表</button>
-          <button type="button" class="seg-btn" data-fmt="json">JSON 映射表</button>
-          <button type="button" class="seg-btn" data-fmt="md">Markdown 表格</button>
+          <button type="button" class="seg-btn active" data-fmt="urls" data-i18n="export.urls">纯链接列表</button>
+          <button type="button" class="seg-btn" data-fmt="json" data-i18n="export.json">JSON 映射表</button>
+          <button type="button" class="seg-btn" data-fmt="md" data-i18n="export.md">Markdown 表格</button>
         </div>
         <textarea id="exportTextarea" class="export-textarea mono" readonly rows="12"></textarea>
         <div class="export-actions">
-          <button type="button" class="btn btn-accent flex-1" id="exportCopyBtn">复制全部内容</button>
-          <button type="button" class="btn btn-outline" id="exportDownloadBtn">下载文件</button>
+          <button type="button" class="btn btn-accent flex-1" id="exportCopyBtn" data-i18n="export.copyAll">复制全部内容</button>
+          <button type="button" class="btn btn-outline" id="exportDownloadBtn" data-i18n="export.download">下载文件</button>
         </div>
       </div>
     </div>

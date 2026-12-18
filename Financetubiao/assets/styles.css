@@ -243,6 +243,25 @@ body {
   gap: 8px;
 }
 
+.lang-switch {
+  background: var(--bg-card);
+  border-color: var(--border-strong);
+  padding: 2px;
+}
+
+.lang-switch .seg-btn {
+  padding: 3px 8px;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.lang-switch .seg-btn.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  box-shadow: none;
+}
+
 /* Theme Icon Visibility */
 [data-theme="dark"] .icon-moon { display: none; }
 [data-theme="light"] .icon-sun { display: none; }

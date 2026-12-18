@@ -8,12 +8,411 @@
 
   const STORAGE_KEYS = {
     theme: "nvstly_explorer_theme",
+    lang: "nvstly_explorer_lang",
     favorites: "nvstly_explorer_favorites",
     cdn: "nvstly_explorer_cdn_v2",
     bgMode: "nvstly_explorer_bg",
     density: "nvstly_explorer_density",
     cachedNvstly: "nvstly_explorer_live_index"
   };
+
+  /* ========================================================================
+     Internationalization (ZH / EN)
+     ======================================================================== */
+  const I18N = {
+    zh: {
+      pageTitle: "NVSTly Icons Explorer — 全球金融标的图标检索与预览站",
+      pageDesc: "聚合 nvstly/icons 与 global-stock-logos，覆盖美股、港股、A股、全球股市、加密货币、交易所与外汇 43,500+ 去重透明金融图标，支持中英文秒搜与一键复制直链。",
+      "nav.brandTitle": "回到顶部并重置筛选",
+      "nav.sync": "同步最新",
+      "nav.syncTitle": "从上游仓库实时同步最新图标目录",
+      "nav.themeTitle": "切换暗色 / 亮色主题",
+      "nav.themeAria": "切换主题",
+      "nav.sources": "数据源仓库",
+      "hero.title": "美股 · 港A · 加密货币 · 交易所 · 外汇 图标检索站",
+      "hero.desc": "专为深色交易界面与金融应用打造。支持代码及简繁中英文名称秒搜、画布底色预览、一键复制直链 / CDN / HTML / Markdown 代码与 PNG / SVG 原图下载。",
+      "hero.statusBundled": "内置全量去重索引",
+      "hero.statusSynced": "已实时同步 ({parts})",
+      "hero.statusLine": "{source} · 共 {total} 个独立金融图标（已智能合并 {merged} 个双格式标的）",
+      "stats.total": "独立图标总数",
+      "stats.stocks": "美股 / 港A / 全球",
+      "stats.crypto": "加密货币",
+      "stats.other": "交易所 / 外汇",
+      "dock.aria": "搜索与筛选工具栏",
+      "search.placeholder": "搜索代码或中英文名称，如 BTC、NVDA、小米、1810、腾讯、0700、茅台、binance...",
+      "search.clearAria": "清空搜索",
+      "chips.aria": "热门快捷搜索",
+      "chips.label": "热门:",
+      "tabs.aria": "图标分类",
+      "tabs.all": "全部",
+      "tabs.us": "美股",
+      "tabs.hongkong": "港股",
+      "tabs.china": "A股",
+      "tabs.world": "全球",
+      "tabs.crypto": "加密",
+      "tabs.exchange": "交易所",
+      "tabs.forex": "外汇",
+      "tabs.favorites": "收藏",
+      "cat.all": "全部分类",
+      "cat.favorites": "我的收藏",
+      "cat.us": "美股",
+      "cat.hongkong": "港股",
+      "cat.china": "A股",
+      "cat.world": "全球",
+      "cat.crypto": "加密货币",
+      "cat.exchange": "交易所",
+      "cat.forex": "外汇 & 贵金属",
+      "sort.title": "排序方式",
+      "sort.popular": "推荐优先",
+      "sort.az": "名称 A → Z",
+      "sort.za": "名称 Z → A",
+      "cdn.title": "图片加载与复制的链接源",
+      "cdn.aria": "CDN 源",
+      "cdn.auto": "智能最佳直链",
+      "cdn.raw": "GitHub Raw 直链",
+      "cdn.jsdelivr": "jsDelivr CDN",
+      "bg.aria": "图标底色",
+      "bg.dark": "深色",
+      "bg.darkTitle": "深色预览底",
+      "bg.checker": "透明格",
+      "bg.checkerTitle": "透明棋盘格",
+      "bg.light": "浅色",
+      "bg.lightTitle": "浅色预览底",
+      "density.aria": "卡片密度",
+      "density.compact": "小",
+      "density.compactTitle": "紧凑网格",
+      "density.comfortable": "中",
+      "density.comfortableTitle": "标准网格",
+      "density.large": "大",
+      "density.largeTitle": "大图标网格",
+      "submarket.aria": "全球子市场筛选",
+      "submarket.all": "全部海外市场",
+      "alpha.aria": "首字母快速定位",
+      "results.showing": "当前显示 <strong>{total}</strong> 个图标",
+      "results.scope": "范围：{scope}",
+      "results.letter": "首字母：{letter}",
+      "results.keyword": "关键词：“{query}”",
+      "results.exportFav": "导出收藏链接",
+      "results.clearFav": "清空收藏",
+      "results.resetFilters": "重置筛选",
+      "card.copyTitle": "一键复制图标链接",
+      "card.copyAria": "复制 {symbol} 链接",
+      "card.favAdd": "加入收藏",
+      "card.favRemove": "取消收藏",
+      "card.favAria": "收藏 {symbol}",
+      "empty.favTitle": "收藏夹还是空的",
+      "empty.favDesc": "点击任意图标卡片右上角的星标，即可收藏并批量导出链接。",
+      "empty.searchTitle": "没有找到匹配的图标",
+      "empty.searchDesc": "试试切换分类、清空首字母筛选，或输入标准代码（如 BTC、AAPL、1810、0700、600519）。",
+      "empty.resetAll": "重置全部筛选条件",
+      "grid.loadMore": "加载更多图标",
+      "grid.loadMoreRemaining": "加载更多（剩余 {count} 个）",
+      "footer.sourcedFrom": "图标资源来自开源项目",
+      "footer.indexVersion": "索引版本: {version}",
+      "footer.shortcuts": '提示：按 <kbd>/</kbd> 快速搜索 · 弹窗内按 <kbd>←</kbd> <kbd>→</kbd> 切换图标',
+      "modal.variantAria": "切换图标版本",
+      "modal.variantPng": "透明 PNG",
+      "modal.variantSvg": "矢量 SVG",
+      "modal.prevTitle": "上一个 (←)",
+      "modal.prevAria": "上一个图标",
+      "modal.nextTitle": "下一个 (→)",
+      "modal.nextAria": "下一个图标",
+      "modal.favTitle": "加入/取消收藏",
+      "modal.favAria": "收藏",
+      "modal.closeTitle": "关闭 (Esc)",
+      "modal.closeAria": "关闭窗口",
+      "modal.loading": "加载中...",
+      "modal.vectorSvg": "矢量无损 · SVG",
+      "modal.loadFailed": "加载失败",
+      "modal.bgAria": "弹窗预览底色",
+      "modal.bgDark": "深色底",
+      "modal.bgChecker": "透明棋盘",
+      "modal.bgLight": "浅色底",
+      "modal.sizeAria": "预览尺寸",
+      "modal.sizeFull": "原大",
+      "modal.download": "下载 {ext} 原图",
+      "modal.githubSource": "GitHub 源文件",
+      "modal.openFile": "打开原文件",
+      "modal.recommended": "推荐",
+      "modal.siteDirectLabel": "站点直链（GitHub Pages 部署后生效）",
+      "modal.relativePathLabel": "项目相对路径",
+      "modal.rawLabel": "GitHub Raw 直链",
+      "modal.jsdelivrLabel": "jsDelivr CDN 链接",
+      "modal.htmlLabel": "HTML <img> 标签",
+      "modal.mdLabel": "Markdown",
+      "modal.cssLabel": "CSS background-image",
+      "modal.copy": "复制",
+      "modal.localPath": "本地扩展路径：custom_icons/{file}",
+      "modal.repoPath": "仓库路径：{path}",
+      "modal.rmbNote": " · 人民币双柜台：{counter}",
+      "export.title": "导出已收藏图标",
+      "export.urls": "纯链接列表",
+      "export.json": "JSON 映射表",
+      "export.md": "Markdown 表格",
+      "export.copyAll": "复制全部内容",
+      "export.download": "下载文件",
+      "backToTop": "回到顶部",
+      "toast.langSwitched": "已切换为简体中文",
+      "toast.themeDark": "已切换至暗黑金融风",
+      "toast.themeLight": "已切换至清爽亮色模式",
+      "toast.copied": "已复制到剪贴板",
+      "toast.copiedSymbol": "已复制 {symbol} 链接",
+      "toast.copiedFavorites": "已复制全部收藏内容",
+      "toast.copyFailed": "复制失败，请手动选中复制",
+      "toast.favAdded": "已收藏 {symbol}",
+      "toast.favRemoved": "已取消收藏 {symbol}",
+      "toast.favCleared": "已清空全部收藏",
+      "toast.cdnSwitched": "已切换为 {label}",
+      "toast.downloading": "正在下载 {filename}...",
+      "toast.downloaded": "已下载 {filename}",
+      "toast.openedInNewTab": "已在新标签页打开原图（可右键另存为）",
+      "toast.exported": "已导出 {filename}",
+      "toast.syncSuccess": "同步成功！当前共 {count} 个独立图标",
+      "toast.syncFailed": "上游同步暂不可用，继续使用内置全量索引"
+    },
+    en: {
+      pageTitle: "NVSTly Icons Explorer — Global Financial Ticker Icons",
+      pageDesc: "Aggregates nvstly/icons and global-stock-logos with 43,500+ deduplicated transparent icons for US, HK, China A-shares, global equities, crypto, exchanges, and forex.",
+      "nav.brandTitle": "Back to top and reset filters",
+      "nav.sync": "Sync",
+      "nav.syncTitle": "Sync latest icon catalog from upstream repositories",
+      "nav.themeTitle": "Toggle dark / light theme",
+      "nav.themeAria": "Toggle theme",
+      "nav.sources": "Sources",
+      "hero.title": "Global Stocks · Crypto · Exchanges · Forex Icons",
+      "hero.desc": "Crafted for dark trading UIs and financial apps. Instant ticker & multilingual search, canvas background previews, one-click URL / CDN / HTML / Markdown snippets, and PNG / SVG downloads.",
+      "hero.statusBundled": "Bundled deduplicated index",
+      "hero.statusSynced": "Live synced ({parts})",
+      "hero.statusLine": "{source} · {total} unique financial icons ({merged} dual-format tickers merged)",
+      "stats.total": "Unique Icons",
+      "stats.stocks": "US / HK / CN / Global",
+      "stats.crypto": "Crypto",
+      "stats.other": "Exchanges / Forex",
+      "dock.aria": "Search and filter toolbar",
+      "search.placeholder": "Search ticker or name, e.g. BTC, NVDA, Xiaomi, 1810, Tencent, 0700, Moutai, binance...",
+      "search.clearAria": "Clear search",
+      "chips.aria": "Popular quick searches",
+      "chips.label": "Hot:",
+      "tabs.aria": "Icon categories",
+      "tabs.all": "All",
+      "tabs.us": "US",
+      "tabs.hongkong": "HK",
+      "tabs.china": "China A",
+      "tabs.world": "Global",
+      "tabs.crypto": "Crypto",
+      "tabs.exchange": "Exchanges",
+      "tabs.forex": "Forex",
+      "tabs.favorites": "Favorites",
+      "cat.all": "All Categories",
+      "cat.favorites": "Favorites",
+      "cat.us": "US Stocks",
+      "cat.hongkong": "HK Stocks",
+      "cat.china": "China A-Shares",
+      "cat.world": "Global",
+      "cat.crypto": "Crypto",
+      "cat.exchange": "Exchanges",
+      "cat.forex": "Forex & Metals",
+      "sort.title": "Sort order",
+      "sort.popular": "Popular",
+      "sort.az": "Name A → Z",
+      "sort.za": "Name Z → A",
+      "cdn.title": "Image loading and copy URL source",
+      "cdn.aria": "CDN Source",
+      "cdn.auto": "Smart Auto CDN",
+      "cdn.raw": "GitHub Raw",
+      "cdn.jsdelivr": "jsDelivr CDN",
+      "bg.aria": "Preview background",
+      "bg.dark": "Dark",
+      "bg.darkTitle": "Dark background",
+      "bg.checker": "Checker",
+      "bg.checkerTitle": "Transparent checkerboard",
+      "bg.light": "Light",
+      "bg.lightTitle": "Light background",
+      "density.aria": "Grid density",
+      "density.compact": "S",
+      "density.compactTitle": "Compact grid",
+      "density.comfortable": "M",
+      "density.comfortableTitle": "Comfortable grid",
+      "density.large": "L",
+      "density.largeTitle": "Large grid",
+      "submarket.aria": "Global sub-market filter",
+      "submarket.all": "All Global Markets",
+      "alpha.aria": "Filter by starting letter",
+      "results.showing": "Showing <strong>{total}</strong> icons",
+      "results.scope": "Scope: {scope}",
+      "results.letter": "Letter: {letter}",
+      "results.keyword": 'Query: "{query}"',
+      "results.exportFav": "Export Favorites",
+      "results.clearFav": "Clear",
+      "results.resetFilters": "Reset Filters",
+      "card.copyTitle": "Copy icon URL",
+      "card.copyAria": "Copy {symbol} URL",
+      "card.favAdd": "Add to favorites",
+      "card.favRemove": "Remove from favorites",
+      "card.favAria": "Favorite {symbol}",
+      "empty.favTitle": "No favorites yet",
+      "empty.favDesc": "Click the star icon on any card to bookmark icons and export links in bulk.",
+      "empty.searchTitle": "No matching icons found",
+      "empty.searchDesc": "Try switching categories, clearing the letter filter, or searching a ticker (e.g. BTC, AAPL, 1810, 0700, 600519).",
+      "empty.resetAll": "Reset All Filters",
+      "grid.loadMore": "Load More Icons",
+      "grid.loadMoreRemaining": "Load More ({count} remaining)",
+      "footer.sourcedFrom": "Icons sourced from",
+      "footer.indexVersion": "Index: {version}",
+      "footer.shortcuts": 'Tips: Press <kbd>/</kbd> to search · Use <kbd>←</kbd> <kbd>→</kbd> in modal to navigate',
+      "modal.variantAria": "Switch icon format",
+      "modal.variantPng": "Transparent PNG",
+      "modal.variantSvg": "Vector SVG",
+      "modal.prevTitle": "Previous (←)",
+      "modal.prevAria": "Previous icon",
+      "modal.nextTitle": "Next (→)",
+      "modal.nextAria": "Next icon",
+      "modal.favTitle": "Toggle favorite",
+      "modal.favAria": "Favorite",
+      "modal.closeTitle": "Close (Esc)",
+      "modal.closeAria": "Close modal",
+      "modal.loading": "Loading...",
+      "modal.vectorSvg": "Vector · SVG",
+      "modal.loadFailed": "Failed to load",
+      "modal.bgAria": "Preview background",
+      "modal.bgDark": "Dark",
+      "modal.bgChecker": "Checker",
+      "modal.bgLight": "Light",
+      "modal.sizeAria": "Preview size",
+      "modal.sizeFull": "Full",
+      "modal.download": "Download {ext}",
+      "modal.githubSource": "GitHub Source",
+      "modal.openFile": "Open File",
+      "modal.recommended": "Recommended",
+      "modal.siteDirectLabel": "Direct URL (after GitHub Pages deploy)",
+      "modal.relativePathLabel": "Relative Path",
+      "modal.rawLabel": "GitHub Raw URL",
+      "modal.jsdelivrLabel": "jsDelivr CDN URL",
+      "modal.htmlLabel": "HTML <img> Tag",
+      "modal.mdLabel": "Markdown",
+      "modal.cssLabel": "CSS background-image",
+      "modal.copy": "Copy",
+      "modal.localPath": "Local asset path: custom_icons/{file}",
+      "modal.repoPath": "Repo path: {path}",
+      "modal.rmbNote": " · RMB dual-counter: {counter}",
+      "export.title": "Export Favorite Icons",
+      "export.urls": "URL List",
+      "export.json": "JSON Map",
+      "export.md": "Markdown Table",
+      "export.copyAll": "Copy All",
+      "export.download": "Download",
+      "backToTop": "Back to top",
+      "toast.langSwitched": "Switched to English",
+      "toast.themeDark": "Switched to dark theme",
+      "toast.themeLight": "Switched to light theme",
+      "toast.copied": "Copied to clipboard",
+      "toast.copiedSymbol": "Copied {symbol} URL",
+      "toast.copiedFavorites": "Copied all favorites",
+      "toast.copyFailed": "Copy failed. Please copy manually.",
+      "toast.favAdded": "Added {symbol} to favorites",
+      "toast.favRemoved": "Removed {symbol} from favorites",
+      "toast.favCleared": "Cleared all favorites",
+      "toast.cdnSwitched": "Switched to {label}",
+      "toast.downloading": "Downloading {filename}...",
+      "toast.downloaded": "Downloaded {filename}",
+      "toast.openedInNewTab": "Opened in new tab (right-click to save)",
+      "toast.exported": "Exported {filename}",
+      "toast.syncSuccess": "Synced! {count} unique icons available",
+      "toast.syncFailed": "Upstream sync unavailable, using bundled index"
+    }
+  };
+
+  function detectInitialLang() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const qLang = (params.get("lang") || "").toLowerCase();
+      if (qLang === "en" || qLang === "zh") return qLang;
+    } catch {
+      // Ignore URL parsing errors
+    }
+    try {
+      const saved = localStorage.getItem(STORAGE_KEYS.lang);
+      if (saved === "en" || saved === "zh") return saved;
+    } catch {
+      // Ignore storage errors
+    }
+    const navLang = (navigator.language || "").toLowerCase();
+    return navLang.startsWith("zh") ? "zh" : "en";
+  }
+
+  function t(key, vars) {
+    const dict = I18N[state.lang] || I18N.zh;
+    let str = dict[key] !== undefined ? dict[key] : I18N.zh[key] || key;
+    if (vars) {
+      Object.keys(vars).forEach((k) => {
+        str = str.replace(new RegExp(`\\{${k}\\}`, "g"), String(vars[k]));
+      });
+    }
+    return str;
+  }
+
+  const CUSTOM_EN_ALIASES = {
+    HUAWEI: "Huawei · Tech Brand",
+    BYTEDANCE: "ByteDance · Tech Brand",
+    "DJI-TECH": "DJI · Tech Brand",
+    ALIPAY: "Alipay / Ant Group · FinTech",
+    WECHAT: "WeChat · Tencent Ecosystem",
+    OPPO: "OPPO · Tech Brand",
+    "VIVO-TECH": "vivo · Tech Brand",
+    STRIPE: "Stripe · FinTech Brand"
+  };
+
+  const ALIAS_EN_OVERRIDES = {
+    MATIC: "Polygon (legacy ticker, migrated to POL)",
+    POL: "Polygon (formerly MATIC)",
+    MKR: "Maker (upgraded to Sky / SKY)",
+    SKY: "Sky (formerly Maker / MKR)",
+    RNDR: "Render (legacy ticker, migrated to RENDER)",
+    RENDER: "Render (formerly RNDR)",
+    S: "Sonic (formerly Fantom / FTM)",
+    SONIC: "Sonic SVM (Solana Ecosystem)",
+    FTM: "Fantom (upgraded to Sonic / S)",
+    DAI: "Dai Stablecoin",
+    "1000SATS": "SATS Ordinals",
+    XYZ: "Block (formerly Square / SQ)",
+    SQ: "Block (legacy ticker, renamed to XYZ)",
+    FB: "Meta (legacy ticker, renamed to META)",
+    V: "Visa",
+    GRAB: "Grab Holdings",
+    AMC: "AMC Entertainment"
+  };
+
+  function extractEnglishAlias(symbol, manualAlias, fallbackEn) {
+    if (ALIAS_EN_OVERRIDES[symbol]) return ALIAS_EN_OVERRIDES[symbol];
+    if (!manualAlias) return fallbackEn || "";
+    const segments = manualAlias
+      .split("·")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const enParts = segments
+      .filter((s) => /[A-Za-z]/.test(s))
+      .map((s) =>
+        s
+          .replace(/（[^）]*）/g, "")
+          .replace(/[\u4e00-\u9fff]+/g, "")
+          .replace(/\s{2,}/g, " ")
+          .replace(/^[\s/·-]+|[\s/·-]+$/g, "")
+          .trim()
+      )
+      .filter(Boolean);
+    if (enParts.length > 0) return enParts.join(" · ");
+    return fallbackEn || manualAlias;
+  }
+
+  function getDisplayAlias(icon) {
+    if (state.lang === "en") return icon.aliasEn || icon.alias || "";
+    return icon.alias || icon.aliasEn || "";
+  }
+
+  function getDisplayBadge(icon) {
+    if (state.lang === "en" && icon.badgeText === "A股") return "CN";
+    return icon.badgeText;
+  }
 
   // Traditional -> Simplified Chinese map for HK / Taiwan financial search
   const T2S_TRAD =
@@ -51,35 +450,41 @@
   }
 
   const CATEGORY_META = {
-    us: { label: "美股", short: "STOCK", badgeClass: "cat-us" },
-    hongkong: { label: "港股", short: "HKEX", badgeClass: "cat-hongkong" },
-    china: { label: "A股", short: "A股", badgeClass: "cat-china" },
-    world: { label: "全球", short: "GLOBAL", badgeClass: "cat-world" },
-    crypto: { label: "加密货币", short: "CRYPTO", badgeClass: "cat-crypto" },
-    exchange: { label: "交易所", short: "EXCH", badgeClass: "cat-exchange" },
-    forex: { label: "外汇 & 贵金属", short: "FOREX", badgeClass: "cat-forex" }
+    us: { labelKey: "cat.us", short: "STOCK", badgeClass: "cat-us" },
+    hongkong: { labelKey: "cat.hongkong", short: "HKEX", badgeClass: "cat-hongkong" },
+    china: { labelKey: "cat.china", short: "A股", badgeClass: "cat-china" },
+    world: { labelKey: "cat.world", short: "GLOBAL", badgeClass: "cat-world" },
+    crypto: { labelKey: "cat.crypto", short: "CRYPTO", badgeClass: "cat-crypto" },
+    exchange: { labelKey: "cat.exchange", short: "EXCH", badgeClass: "cat-exchange" },
+    forex: { labelKey: "cat.forex", short: "FOREX", badgeClass: "cat-forex" }
   };
 
   const WORLD_MARKETS = {
-    taiwan: { label: "台股 TW", short: "TW" },
-    japan: { label: "日股 JP", short: "JP" },
-    korea: { label: "韩股 KR", short: "KR" },
-    uk: { label: "英股 UK", short: "UK" },
-    germany: { label: "德股 DE", short: "DE" },
-    france: { label: "法股 FR", short: "FR" },
-    australia: { label: "澳股 AU", short: "AU" },
-    canada: { label: "加股 CA", short: "CA" },
-    singapore: { label: "新加坡 SG", short: "SG" },
-    in: { label: "印度 IN", short: "IN" },
-    switzerland: { label: "瑞士 CH", short: "CH" },
-    sweden: { label: "瑞典 SE", short: "SE" },
-    italy: { label: "意股 IT", short: "IT" },
-    spain: { label: "西股 ES", short: "ES" },
-    netherlands: { label: "荷兰 NL", short: "NL" },
-    finland: { label: "芬兰 FI", short: "FI" },
-    denmark: { label: "丹麦 DK", short: "DK" },
-    brand: { label: "科技品牌", short: "BRAND" }
+    taiwan: { labelZh: "台股 TW", labelEn: "Taiwan TW", short: "TW" },
+    japan: { labelZh: "日股 JP", labelEn: "Japan JP", short: "JP" },
+    korea: { labelZh: "韩股 KR", labelEn: "Korea KR", short: "KR" },
+    uk: { labelZh: "英股 UK", labelEn: "UK", short: "UK" },
+    germany: { labelZh: "德股 DE", labelEn: "Germany DE", short: "DE" },
+    france: { labelZh: "法股 FR", labelEn: "France FR", short: "FR" },
+    australia: { labelZh: "澳股 AU", labelEn: "Australia AU", short: "AU" },
+    canada: { labelZh: "加股 CA", labelEn: "Canada CA", short: "CA" },
+    singapore: { labelZh: "新加坡 SG", labelEn: "Singapore SG", short: "SG" },
+    in: { labelZh: "印度 IN", labelEn: "India IN", short: "IN" },
+    switzerland: { labelZh: "瑞士 CH", labelEn: "Switzerland CH", short: "CH" },
+    sweden: { labelZh: "瑞典 SE", labelEn: "Sweden SE", short: "SE" },
+    italy: { labelZh: "意股 IT", labelEn: "Italy IT", short: "IT" },
+    spain: { labelZh: "西股 ES", labelEn: "Spain ES", short: "ES" },
+    netherlands: { labelZh: "荷兰 NL", labelEn: "Netherlands NL", short: "NL" },
+    finland: { labelZh: "芬兰 FI", labelEn: "Finland FI", short: "FI" },
+    denmark: { labelZh: "丹麦 DK", labelEn: "Denmark DK", short: "DK" },
+    brand: { labelZh: "科技品牌", labelEn: "Tech Brands", short: "BRAND" }
   };
+
+  function getMarketLabel(mKey) {
+    const m = WORLD_MARKETS[mKey];
+    if (!m) return mKey;
+    return state.lang === "en" ? m.labelEn : m.labelZh;
+  }
 
   // Keep landing order identical to the clean dark-theme NVSTly showcase
   const LANDING_ORDER = [
@@ -116,11 +521,13 @@
   });
 
   const state = {
+    lang: detectInitialLang(),
     nvstlyBranch: DEFAULT_BRANCH,
     nvstlyCommit: "",
     globalUpdatedAt: "",
     mergedDupCount: 0,
-    sourceLabel: "内置全量去重索引",
+    sourceMode: "bundled",
+    syncedParts: [],
     allIcons: [],
     filteredIcons: [],
     renderedCount: 0,
@@ -144,6 +551,7 @@
   const $ = (id) => document.getElementById(id);
   const els = {
     brandReset: $("brandReset"),
+    langSwitch: $("langSwitch"),
     syncBtn: $("syncBtn"),
     themeToggle: $("themeToggle"),
     repoStatusText: $("repoStatusText"),
@@ -151,9 +559,14 @@
     statStocks: $("statStocks"),
     statCrypto: $("statCrypto"),
     statOther: $("statOther"),
+    controlDock: $("controlDock"),
     searchInput: $("searchInput"),
     searchClear: $("searchClear"),
+    quickChips: $("quickChips"),
+    categoryTabs: $("categoryTabs"),
+    sortControlGroup: $("sortControlGroup"),
     sortSelect: $("sortSelect"),
+    cdnControlGroup: $("cdnControlGroup"),
     cdnSelect: $("cdnSelect"),
     bgModeGroup: $("bgModeGroup"),
     densityGroup: $("densityGroup"),
@@ -172,6 +585,7 @@
     scrollSentinel: $("scrollSentinel"),
     loadMoreBtn: $("loadMoreBtn"),
     footerIndexTime: $("footerIndexTime"),
+    footerShortcuts: $("footerShortcuts"),
     backToTop: $("backToTop"),
     toastContainer: $("toastContainer"),
     // Inspector Modal
@@ -190,6 +604,7 @@
     modalBgGroup: $("modalBgGroup"),
     modalSizeGroup: $("modalSizeGroup"),
     modalDownloadBtn: $("modalDownloadBtn"),
+    modalDownloadLabel: $("modalDownloadLabel"),
     modalGithubLink: $("modalGithubLink"),
     codeRawLabel: $("codeRawLabel"),
     codeJsdelivrLabel: $("codeJsdelivrLabel"),
@@ -360,6 +775,7 @@
           const manualAlias = catAliases[symbol] || "";
           const secName = key === "ticker" ? formatCompanyTitle(tickerNames[symUpper] || "") : "";
           const alias = manualAlias || secName;
+          const aliasEn = extractEnglishAlias(symbol, manualAlias, secName);
           const extra = manualAlias && secName ? ` ${secName}` : "";
           const firstChar = symbol.charAt(0).toUpperCase();
           const letterBucket = /^[A-Z]$/.test(firstChar) ? firstChar : "0-9";
@@ -380,6 +796,7 @@
             symbolLower: symbol.toLowerCase(),
             rawSymLower: symbol.toLowerCase(),
             alias,
+            aliasEn,
             aliasNorm: normalizeText(`${alias}${extra}`),
             searchKey: normalizeText(`${symbol} ${alias}${extra} ${cat} png`),
             badgeText: badge,
@@ -462,6 +879,9 @@
           if (!existing.alias && gAlias) {
             existing.alias = gAlias;
           }
+          if (!existing.aliasEn && (en || gAlias)) {
+            existing.aliasEn = en || gAlias;
+          }
           if (gAlias) {
             const normGAlias = normalizeText(gAlias);
             if (!existing.aliasNorm.includes(normGAlias)) {
@@ -528,6 +948,7 @@
         const manualCryptoAlias = market === "crypto" && aliases.crypto ? aliases.crypto[symUpper] || "" : "";
         const gAlias = zh && en ? `${zh} · ${en}` : zh || en;
         const alias = manualCryptoAlias || gAlias;
+        const aliasEn = manualCryptoAlias ? extractEnglishAlias(symUpper, manualCryptoAlias, en) : en || zh;
         const extraAlias = manualCryptoAlias && gAlias ? ` ${gAlias}` : "";
         const firstChar = displaySymbol.charAt(0).toUpperCase();
         const letterBucket = /^[A-Z]$/.test(firstChar) ? firstChar : "0-9";
@@ -552,6 +973,7 @@
           symbolLower: displaySymbol.toLowerCase(),
           rawSymLower: rawSym.toLowerCase(),
           alias,
+          aliasEn,
           aliasNorm: normAlias,
           searchKey: normalizeText(`${rawSym} ${displaySymbol}${extraCodes} ${alias}${extraAlias} ${market} ${exchange} svg`),
           badgeText,
@@ -581,6 +1003,7 @@
           // Independent RMB security (e.g., RMB treasury bond 86618.HK) — keep as standalone accurate entry
           const displaySymbol = `${item.rawSym}.HK`;
           const alias = item.zh && item.en ? `${item.zh} · ${item.en}` : item.zh || item.en;
+          const aliasEn = item.en || item.zh;
           list.push({
             id: `hongkong:${item.rawSym}`,
             category: "hongkong",
@@ -590,6 +1013,7 @@
             symbolLower: displaySymbol.toLowerCase(),
             rawSymLower: item.rawSym.toLowerCase(),
             alias,
+            aliasEn,
             aliasNorm: normalizeText(alias),
             searchKey: normalizeText(`${item.rawSym} ${displaySymbol} 港股 ${alias} hkex svg`),
             badgeText: "HKEX",
@@ -610,6 +1034,7 @@
       const file = item.file;
       const symbol = item.symbol || stripExtension(file);
       const alias = item.alias || "";
+      const aliasEn = CUSTOM_EN_ALIASES[symbol] || extractEnglishAlias(symbol, alias, symbol);
       const firstChar = symbol.charAt(0).toUpperCase();
       const letterBucket = /^[A-Z]$/.test(firstChar) ? firstChar : "0-9";
 
@@ -622,6 +1047,7 @@
         symbolLower: symbol.toLowerCase(),
         rawSymLower: symbol.toLowerCase(),
         alias,
+        aliasEn,
         aliasNorm: normalizeText(alias),
         searchKey: normalizeText(`${symbol} ${alias} brand 科技品牌 svg`),
         badgeText: "BRAND",
@@ -645,6 +1071,107 @@
     state.allIcons = list;
   }
 
+  function applyLanguage(lang, { persist = false, announce = false } = {}) {
+    state.lang = lang === "en" ? "en" : "zh";
+    document.documentElement.lang = state.lang === "en" ? "en" : "zh-CN";
+    document.title = t("pageTitle");
+
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute("content", t("pageDesc"));
+
+    if (persist) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.lang, state.lang);
+      } catch {
+        // Ignore storage errors
+      }
+    }
+
+    if (els.langSwitch) {
+      els.langSwitch.querySelectorAll(".seg-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.lang === state.lang);
+      });
+    }
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.dataset.i18n;
+      if (key) el.textContent = t(key);
+    });
+
+    // Update dynamic titles, aria-labels, placeholders & chips
+    els.brandReset.title = t("nav.brandTitle");
+    els.syncBtn.title = t("nav.syncTitle");
+    els.themeToggle.title = t("nav.themeTitle");
+    els.themeToggle.setAttribute("aria-label", t("nav.themeAria"));
+    if (els.controlDock) els.controlDock.setAttribute("aria-label", t("dock.aria"));
+    els.searchInput.placeholder = t("search.placeholder");
+    els.searchClear.setAttribute("aria-label", t("search.clearAria"));
+    if (els.quickChips) {
+      els.quickChips.setAttribute("aria-label", t("chips.aria"));
+      els.quickChips.querySelectorAll(".chip").forEach((chip) => {
+        const label = state.lang === "en" ? chip.dataset.labelEn : chip.dataset.labelZh;
+        const query = state.lang === "en" ? chip.dataset.queryEn : chip.dataset.queryZh;
+        if (label) chip.textContent = label;
+        if (query) chip.dataset.query = query;
+      });
+    }
+    if (els.categoryTabs) els.categoryTabs.setAttribute("aria-label", t("tabs.aria"));
+    if (els.sortControlGroup) els.sortControlGroup.title = t("sort.title");
+    els.sortSelect.setAttribute("aria-label", t("sort.title"));
+    if (els.cdnControlGroup) els.cdnControlGroup.title = t("cdn.title");
+    els.cdnSelect.setAttribute("aria-label", t("cdn.aria"));
+    els.bgModeGroup.setAttribute("aria-label", t("bg.aria"));
+    els.bgModeGroup.querySelectorAll(".seg-btn").forEach((b) => {
+      if (b.dataset.bg === "dark") b.title = t("bg.darkTitle");
+      else if (b.dataset.bg === "checker") b.title = t("bg.checkerTitle");
+      else if (b.dataset.bg === "light") b.title = t("bg.lightTitle");
+    });
+    els.densityGroup.setAttribute("aria-label", t("density.aria"));
+    els.densityGroup.querySelectorAll(".seg-btn").forEach((b) => {
+      if (b.dataset.density === "compact") b.title = t("density.compactTitle");
+      else if (b.dataset.density === "comfortable") b.title = t("density.comfortableTitle");
+      else if (b.dataset.density === "large") b.title = t("density.largeTitle");
+    });
+    els.submarketBar.setAttribute("aria-label", t("submarket.aria"));
+    els.alphaBar.setAttribute("aria-label", t("alpha.aria"));
+    if (els.footerShortcuts) els.footerShortcuts.innerHTML = t("footer.shortcuts");
+    els.backToTop.title = t("backToTop");
+    els.backToTop.setAttribute("aria-label", t("backToTop"));
+
+    // Modal controls labels
+    els.modalVariantGroup.setAttribute("aria-label", t("modal.variantAria"));
+    els.modalPrevBtn.title = t("modal.prevTitle");
+    els.modalPrevBtn.setAttribute("aria-label", t("modal.prevAria"));
+    els.modalNextBtn.title = t("modal.nextTitle");
+    els.modalNextBtn.setAttribute("aria-label", t("modal.nextAria"));
+    els.modalFavBtn.title = t("modal.favTitle");
+    els.modalFavBtn.setAttribute("aria-label", t("modal.favAria"));
+    els.modalCloseBtn.title = t("modal.closeTitle");
+    els.modalCloseBtn.setAttribute("aria-label", t("modal.closeAria"));
+    els.modalBgGroup.setAttribute("aria-label", t("modal.bgAria"));
+    els.modalSizeGroup.setAttribute("aria-label", t("modal.sizeAria"));
+    els.exportCloseBtn.setAttribute("aria-label", t("modal.closeAria"));
+
+    if (state.allIcons.length > 0) {
+      renderSubmarketBar();
+      updateStatsAndCounts();
+      filterAndRender();
+      if (!els.inspectorModal.classList.contains("hidden") && state.modalIndex >= 0 && state.filteredIcons[state.modalIndex]) {
+        const icon = state.filteredIcons[state.modalIndex];
+        els.modalCatBadge.textContent = getDisplayBadge(icon);
+        els.modalAlias.textContent = getDisplayAlias(icon);
+        renderModalVariant(icon, state.modalVariantIdx);
+      }
+      if (!els.exportModal.classList.contains("hidden")) {
+        renderExportContent();
+      }
+    }
+
+    if (announce) {
+      showToast(t("toast.langSwitched"));
+    }
+  }
+
   function initTheme() {
     const saved = localStorage.getItem(STORAGE_KEYS.theme);
     const theme = saved === "light" ? "light" : "dark";
@@ -656,7 +1183,7 @@
     const next = current === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
     localStorage.setItem(STORAGE_KEYS.theme, next);
-    showToast(next === "dark" ? "已切换至暗黑金融风" : "已切换至清爽亮色模式");
+    showToast(next === "dark" ? t("toast.themeDark") : t("toast.themeLight"));
   }
 
   function initAlphabetBar() {
@@ -694,10 +1221,10 @@
       return b;
     };
 
-    frag.appendChild(makeBtn("all", "全部海外市场", totalWorld));
+    frag.appendChild(makeBtn("all", t("submarket.all"), totalWorld));
     Object.keys(WORLD_MARKETS).forEach((mKey) => {
       if (counts[mKey]) {
-        frag.appendChild(makeBtn(mKey, WORLD_MARKETS[mKey].label, counts[mKey]));
+        frag.appendChild(makeBtn(mKey, getMarketLabel(mKey), counts[mKey]));
       }
     });
 
@@ -737,8 +1264,16 @@
     const parts = [];
     if (state.nvstlyCommit) parts.push(`NVSTly ${state.nvstlyCommit.slice(0, 7)}`);
     if (state.globalUpdatedAt) parts.push(`Global ${state.globalUpdatedAt}`);
-    els.footerIndexTime.textContent = `索引版本: ${parts.join(" · ") || "—"}`;
-    els.repoStatusText.textContent = `${state.sourceLabel} · 共 ${counts.all.toLocaleString()} 个独立金融图标（已智能合并 ${state.mergedDupCount.toLocaleString()} 个双格式标的）`;
+    els.footerIndexTime.textContent = t("footer.indexVersion", { version: parts.join(" · ") || "—" });
+    const sourceText =
+      state.sourceMode === "synced" && state.syncedParts.length > 0
+        ? t("hero.statusSynced", { parts: state.syncedParts.join(" + ") })
+        : t("hero.statusBundled");
+    els.repoStatusText.textContent = t("hero.statusLine", {
+      source: sourceText,
+      total: counts.all.toLocaleString(),
+      merged: state.mergedDupCount.toLocaleString()
+    });
   }
 
   function applyControlsUI() {
@@ -838,11 +1373,11 @@
       els.emptyState.classList.remove("hidden");
       els.loadMoreBtn.classList.add("hidden");
       if (cat === "favorites" && state.favorites.size === 0) {
-        els.emptyTitle.textContent = "收藏夹还是空的";
-        els.emptyDesc.textContent = "点击任意图标卡片右上角的星标，即可收藏并批量导出链接。";
+        els.emptyTitle.textContent = t("empty.favTitle");
+        els.emptyDesc.textContent = t("empty.favDesc");
       } else {
-        els.emptyTitle.textContent = "没有找到匹配的图标";
-        els.emptyDesc.textContent = "试试切换分类、清空首字母筛选，或输入标准代码（如 BTC、AAPL、1810、0700、600519）。";
+        els.emptyTitle.textContent = t("empty.searchTitle");
+        els.emptyDesc.textContent = t("empty.searchDesc");
       }
       return;
     }
@@ -855,18 +1390,21 @@
     const total = state.filteredIcons.length;
     let catLabel =
       state.category === "all"
-        ? "全部分类"
+        ? t("cat.all")
         : state.category === "favorites"
-          ? "我的收藏"
-          : CATEGORY_META[state.category].label;
+          ? t("cat.favorites")
+          : t(CATEGORY_META[state.category].labelKey);
 
     if (state.category === "world" && state.submarket !== "all") {
-      catLabel = WORLD_MARKETS[state.submarket]?.label || state.submarket;
+      catLabel = getMarketLabel(state.submarket);
     }
 
-    const parts = [`当前显示 <strong>${total.toLocaleString()}</strong> 个图标`, `范围：${catLabel}`];
-    if (state.letter) parts.push(`首字母：${state.letter}`);
-    if (state.query.trim()) parts.push(`关键词：“${escapeHtml(state.query.trim())}”`);
+    const parts = [
+      t("results.showing", { total: total.toLocaleString() }),
+      t("results.scope", { scope: catLabel })
+    ];
+    if (state.letter) parts.push(t("results.letter", { letter: state.letter }));
+    if (state.query.trim()) parts.push(t("results.keyword", { query: escapeHtml(state.query.trim()) }));
     els.resultsSummary.innerHTML = parts.join(" · ");
 
     const hasFilters = state.category !== "all" || Boolean(state.query.trim()) || Boolean(state.letter);
@@ -880,12 +1418,14 @@
   function createIconCard(icon, index) {
     const primary = icon.variants[0];
     const isFav = state.favorites.has(icon.id);
+    const displayAlias = getDisplayAlias(icon);
+    const displayBadge = getDisplayBadge(icon);
     const card = document.createElement("article");
     card.className = "icon-card";
     card.tabIndex = 0;
     card.dataset.index = String(index);
     card.dataset.id = icon.id;
-    card.setAttribute("aria-label", `${icon.displaySymbol} ${icon.alias || icon.badgeText}`);
+    card.setAttribute("aria-label", `${icon.displaySymbol} ${displayAlias || displayBadge}`);
 
     const stage = document.createElement("div");
     stage.className = "card-stage";
@@ -924,19 +1464,19 @@
     const copyBtn = document.createElement("button");
     copyBtn.type = "button";
     copyBtn.className = "card-act-btn";
-    copyBtn.title = "一键复制图标链接";
-    copyBtn.setAttribute("aria-label", `复制 ${icon.displaySymbol} 链接`);
+    copyBtn.title = t("card.copyTitle");
+    copyBtn.setAttribute("aria-label", t("card.copyAria", { symbol: icon.displaySymbol }));
     copyBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
     copyBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      copyText(getVariantCopyUrl(primary), `已复制 ${icon.displaySymbol} 链接`);
+      copyText(getVariantCopyUrl(primary), t("toast.copiedSymbol", { symbol: icon.displaySymbol }));
     });
 
     const favBtn = document.createElement("button");
     favBtn.type = "button";
     favBtn.className = `card-act-btn${isFav ? " fav-active" : ""}`;
-    favBtn.title = isFav ? "取消收藏" : "加入收藏";
-    favBtn.setAttribute("aria-label", `收藏 ${icon.displaySymbol}`);
+    favBtn.title = isFav ? t("card.favRemove") : t("card.favAdd");
+    favBtn.setAttribute("aria-label", t("card.favAria", { symbol: icon.displaySymbol }));
     favBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="${isFav ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
     favBtn.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -962,15 +1502,15 @@
 
     const badge = document.createElement("span");
     badge.className = `cat-dot ${icon.badgeClass}`;
-    badge.textContent = icon.badgeText;
+    badge.textContent = displayBadge;
 
     topRow.appendChild(sym);
     topRow.appendChild(badge);
 
     const aliasEl = document.createElement("span");
     aliasEl.className = "card-alias";
-    aliasEl.textContent = icon.alias || primary.file;
-    aliasEl.title = icon.alias || primary.file;
+    aliasEl.textContent = displayAlias || primary.file;
+    aliasEl.title = displayAlias || primary.file;
 
     cardMeta.appendChild(topRow);
     cardMeta.appendChild(aliasEl);
@@ -1005,7 +1545,7 @@
 
     const remaining = state.filteredIcons.length - state.renderedCount;
     if (remaining > 0) {
-      els.loadMoreBtn.textContent = `加载更多（剩余 ${remaining.toLocaleString()} 个）`;
+      els.loadMoreBtn.textContent = t("grid.loadMoreRemaining", { count: remaining.toLocaleString() });
       els.loadMoreBtn.classList.remove("hidden");
     } else {
       els.loadMoreBtn.classList.add("hidden");
@@ -1016,17 +1556,17 @@
     const added = !state.favorites.has(icon.id);
     if (added) {
       state.favorites.add(icon.id);
-      showToast(`已收藏 ${icon.displaySymbol}`);
+      showToast(t("toast.favAdded", { symbol: icon.displaySymbol }));
     } else {
       state.favorites.delete(icon.id);
-      showToast(`已取消收藏 ${icon.displaySymbol}`);
+      showToast(t("toast.favRemoved", { symbol: icon.displaySymbol }));
     }
     saveFavorites();
     updateStatsAndCounts();
 
     if (btnEl) {
       btnEl.classList.toggle("fav-active", added);
-      btnEl.title = added ? "取消收藏" : "加入收藏";
+      btnEl.title = added ? t("card.favRemove") : t("card.favAdd");
       const svg = btnEl.querySelector("svg");
       if (svg) svg.setAttribute("fill", added ? "currentColor" : "none");
     }
@@ -1051,13 +1591,13 @@
     const activeUrl = getVariantActiveUrl(v);
     const copyUrl = getVariantCopyUrl(v);
 
-    els.modalDimensions.textContent = "加载中...";
+    els.modalDimensions.textContent = t("modal.loading");
     els.modalImg.alt = icon.displaySymbol;
     els.modalImg.style.width = `${state.modalSize}px`;
     els.modalImg.style.height = `${state.modalSize}px`;
     els.modalImg.onload = () => {
       if (v.ext === "SVG") {
-        els.modalDimensions.textContent = "矢量无损 · SVG";
+        els.modalDimensions.textContent = t("modal.vectorSvg");
       } else if (els.modalImg.naturalWidth) {
         els.modalDimensions.textContent = `${els.modalImg.naturalWidth} × ${els.modalImg.naturalHeight} px · ${v.ext}`;
       }
@@ -1067,31 +1607,34 @@
         els.modalImg.dataset.retried = "1";
         els.modalImg.src = getVariantFallbackUrl(v);
       } else {
-        els.modalDimensions.textContent = "加载失败";
+        els.modalDimensions.textContent = t("modal.loadFailed");
       }
     };
     delete els.modalImg.dataset.retried;
     els.modalImg.src = activeUrl;
 
+    const recTag = `<span class="tag-rec">${t("modal.recommended")}</span>`;
     if (v.source === "custom") {
-      els.codeRawLabel.innerHTML = '站点直链（GitHub Pages 部署后生效） <span class="tag-rec">推荐</span>';
-      els.codeJsdelivrLabel.textContent = "项目相对路径";
-      els.modalGithubLink.textContent = "打开原文件";
-      els.modalPathNote.textContent = `本地扩展路径：custom_icons/${v.file}`;
+      els.codeRawLabel.innerHTML = `${t("modal.siteDirectLabel")} ${recTag}`;
+      els.codeJsdelivrLabel.textContent = t("modal.relativePathLabel");
+      els.modalGithubLink.textContent = t("modal.openFile");
+      els.modalPathNote.textContent = t("modal.localPath", { file: v.file });
     } else if (v.source === "global") {
-      els.codeRawLabel.textContent = "GitHub Raw 直链";
-      els.codeJsdelivrLabel.innerHTML = 'jsDelivr CDN 链接 <span class="tag-rec">推荐</span>';
-      els.modalGithubLink.textContent = "GitHub 源文件";
-      const rmbNote = icon.rmbCounter ? ` · 人民币双柜台：${icon.rmbCounter}` : "";
-      els.modalPathNote.textContent = `仓库路径：${GLOBAL_REPO}/logos/${v.market}/${v.file}${rmbNote}`;
+      els.codeRawLabel.textContent = t("modal.rawLabel");
+      els.codeJsdelivrLabel.innerHTML = `${t("modal.jsdelivrLabel")} ${recTag}`;
+      els.modalGithubLink.textContent = t("modal.githubSource");
+      const rmbNote = icon.rmbCounter ? t("modal.rmbNote", { counter: icon.rmbCounter }) : "";
+      els.modalPathNote.textContent = `${t("modal.repoPath", { path: `${GLOBAL_REPO}/logos/${v.market}/${v.file}` })}${rmbNote}`;
     } else {
-      els.codeRawLabel.innerHTML = 'GitHub Raw 直链 <span class="tag-rec">推荐</span>';
-      els.codeJsdelivrLabel.textContent = "jsDelivr CDN 链接";
-      els.modalGithubLink.textContent = "GitHub 源文件";
-      els.modalPathNote.textContent = `仓库路径：${NVSTLY_REPO}/${v.folder}/${v.file}`;
+      els.codeRawLabel.innerHTML = `${t("modal.rawLabel")} ${recTag}`;
+      els.codeJsdelivrLabel.textContent = t("modal.jsdelivrLabel");
+      els.modalGithubLink.textContent = t("modal.githubSource");
+      els.modalPathNote.textContent = t("modal.repoPath", { path: `${NVSTLY_REPO}/${v.folder}/${v.file}` });
     }
 
-    els.modalDownloadBtn.lastChild.textContent = ` 下载 ${v.ext} 原图`;
+    if (els.modalDownloadLabel) {
+      els.modalDownloadLabel.textContent = t("modal.download", { ext: v.ext });
+    }
     els.codeRaw.textContent = rawUrl;
     els.codeJsdelivr.textContent = jsdUrl;
     els.codeHtml.textContent = `<img src="${copyUrl}" alt="${icon.displaySymbol}" width="64" height="64" loading="lazy" />`;
@@ -1110,9 +1653,9 @@
     const icon = state.filteredIcons[index];
 
     els.modalCatBadge.className = `cat-badge ${icon.badgeClass}`;
-    els.modalCatBadge.textContent = icon.badgeText;
+    els.modalCatBadge.textContent = getDisplayBadge(icon);
     els.modalTitle.textContent = icon.displaySymbol;
-    els.modalAlias.textContent = icon.alias || "";
+    els.modalAlias.textContent = getDisplayAlias(icon);
 
     // Show PNG / SVG toggle only when an icon has both merged sources
     els.modalVariantGroup.classList.toggle("hidden", icon.variants.length < 2);
@@ -1159,7 +1702,7 @@
     const url = getVariantActiveUrl(v);
     const filename = v.source === "global" ? `${v.market}_${v.file}` : v.file;
     try {
-      showToast(`正在下载 ${filename}...`);
+      showToast(t("toast.downloading", { filename }));
       const resp = await fetch(url);
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const blob = await resp.blob();
@@ -1171,10 +1714,10 @@
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
-      showToast(`已下载 ${filename}`);
+      showToast(t("toast.downloaded", { filename }));
     } catch {
       window.open(url, "_blank", "noopener,noreferrer");
-      showToast("已在新标签页打开原图（可右键另存为）");
+      showToast(t("toast.openedInNewTab"));
     }
   }
 
@@ -1196,7 +1739,7 @@
         const v0 = ic.variants[0];
         const entry = {
           market: ic.market,
-          name: ic.alias,
+          name: getDisplayAlias(ic),
           url: getVariantCopyUrl(v0)
         };
         if (ic.variants[1]) entry.svg = getVariantJsdelivrUrl(ic.variants[1]);
@@ -1207,7 +1750,7 @@
       const lines = ["| Code | Name | Market | URL |", "| --- | --- | --- | --- |"];
       favs.forEach((ic) => {
         const u = getVariantCopyUrl(ic.variants[0]);
-        lines.push(`| \`${ic.displaySymbol}\` | ${ic.alias || "—"} | ${ic.badgeText} | ${u} |`);
+        lines.push(`| \`${ic.displaySymbol}\` | ${getDisplayAlias(ic) || "—"} | ${getDisplayBadge(ic)} | ${u} |`);
       });
       output = lines.join("\n");
     }
@@ -1302,14 +1845,15 @@
     }
 
     if (syncedParts.length > 0) {
-      state.sourceLabel = `已实时同步 (${syncedParts.join(" + ")})`;
+      state.sourceMode = "synced";
+      state.syncedParts = syncedParts;
       buildAllIcons(nvstlyData, globalTsv, globalMeta, globalFeatured);
       renderSubmarketBar();
       updateStatsAndCounts();
       filterAndRender();
-      showToast(`同步成功！当前共 ${state.allIcons.length.toLocaleString()} 个独立图标`);
+      showToast(t("toast.syncSuccess", { count: state.allIcons.length.toLocaleString() }));
     } else {
-      showToast("上游同步暂不可用，继续使用内置全量索引", true);
+      showToast(t("toast.syncFailed"), true);
     }
 
     els.syncBtn.disabled = false;
@@ -1319,7 +1863,8 @@
   /* ========================================================================
      Utilities
      ======================================================================== */
-  async function copyText(text, successMsg = "已复制到剪贴板") {
+  async function copyText(text, successMsg) {
+    const msg = successMsg || t("toast.copied");
     try {
       if (navigator.clipboard && window.isSecureContext) {
         await navigator.clipboard.writeText(text);
@@ -1333,9 +1878,9 @@
         document.execCommand("copy");
         ta.remove();
       }
-      showToast(successMsg);
+      showToast(msg);
     } catch {
-      showToast("复制失败，请手动选中复制", true);
+      showToast(t("toast.copyFailed"), true);
     }
   }
 
@@ -1379,6 +1924,17 @@
      Event Bindings
      ======================================================================== */
   function bindEvents() {
+    if (els.langSwitch) {
+      els.langSwitch.addEventListener("click", (e) => {
+        const btn = e.target.closest(".seg-btn");
+        if (!btn) return;
+        const nextLang = btn.dataset.lang;
+        if (nextLang && nextLang !== state.lang) {
+          applyLanguage(nextLang, { persist: true, announce: true });
+        }
+      });
+    }
+
     els.themeToggle.addEventListener("click", toggleTheme);
     els.syncBtn.addEventListener("click", syncFromUpstream);
 
@@ -1467,8 +2023,8 @@
       state.cdn = els.cdnSelect.value;
       localStorage.setItem(STORAGE_KEYS.cdn, state.cdn);
       filterAndRender();
-      const labels = { auto: "智能最佳直链", jsdelivr: "jsDelivr CDN", raw: "GitHub Raw 直链" };
-      showToast(`已切换为 ${labels[state.cdn] || state.cdn}`);
+      const labels = { auto: t("cdn.auto"), jsdelivr: t("cdn.jsdelivr"), raw: t("cdn.raw") };
+      showToast(t("toast.cdnSwitched", { label: labels[state.cdn] || state.cdn }));
     });
 
     // Stage Background Mode
@@ -1513,7 +2069,7 @@
       saveFavorites();
       updateStatsAndCounts();
       filterAndRender();
-      showToast("已清空全部收藏");
+      showToast(t("toast.favCleared"));
     });
 
     // Inspector Modal
@@ -1565,7 +2121,7 @@
     document.querySelectorAll(".btn-copy-inline").forEach((btn) => {
       btn.addEventListener("click", () => {
         const target = $(btn.dataset.copyTarget);
-        if (target) copyText(target.textContent, "已复制到剪贴板");
+        if (target) copyText(target.textContent, t("toast.copied"));
       });
     });
 
@@ -1584,7 +2140,7 @@
       renderExportContent();
     });
     els.exportCopyBtn.addEventListener("click", () => {
-      copyText(els.exportTextarea.value, "已复制全部收藏内容");
+      copyText(els.exportTextarea.value, t("toast.copiedFavorites"));
     });
     els.exportDownloadBtn.addEventListener("click", () => {
       const ext = state.exportFormat === "json" ? "json" : state.exportFormat === "md" ? "md" : "txt";
@@ -1597,7 +2153,7 @@
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1500);
-      showToast(`已导出 nvstly-icons-favorites.${ext}`);
+      showToast(t("toast.exported", { filename: `nvstly-icons-favorites.${ext}` }));
     });
 
     // Global Keyboard Shortcuts
@@ -1666,6 +2222,7 @@
   async function init() {
     initTheme();
     initAlphabetBar();
+    applyLanguage(state.lang);
     applyControlsUI();
     bindEvents();
 
